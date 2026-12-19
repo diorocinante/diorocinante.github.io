@@ -1,39 +1,41 @@
-# Chirpy Starter
+# diorocinante.github.io
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+diorocinante의 개인 블로그입니다. 주소: <https://diorocinante.github.io>
 
-A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+[Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 테마를 쓰고, GitHub Actions가 자동으로 빌드해 배포합니다.
 
-## Why This Starter Exists
+## 글 쓰는 법
 
-When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
+1. `_templates/` 에서 알맞은 양식을 복사해 `_posts/` 에 넣습니다.
+2. 파일 이름은 `날짜-영문-제목.md` 형식으로 짓습니다. 예: `2026-12-20-first-movie.md`
+3. 맨 위 `---` 사이의 `title`, `date`, `tags` 를 고치고 본문을 씁니다.
+4. 커밋하고 push하면 몇 분 뒤 블로그에 반영됩니다.
 
-To unlock all features, the following files must be present in your Jekyll site:
+> `date` 가 지금보다 미래이면 글이 게시되지 않습니다.
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+## 카테고리
+
+| 카테고리 | 양식 | `categories` 값 |
+|---|---|---|
+| 일상과 생각 | `_templates/daily.md` | `[일상과 생각]` |
+| 영화 감상 | `_templates/movie.md` | `[감상, 영화]` |
+| 독서 감상 | `_templates/book.md` | `[감상, 책]` |
+| 학습자료 | `_templates/learning.md` | `[학습자료]` |
+| 수학 공부 | `_templates/math.md` | `[수학 공부]` |
+
+## 수식
+
+모든 글에서 LaTeX 수식을 쓸 수 있습니다.
+
+- 문장 속 수식: `$$ a^2 + b^2 = c^2 $$`
+- 한 줄 수식: 위아래를 빈 줄로 띄운 `$$ ... $$`
+
+## 첨부 파일
+
+학습자료 원본(PDF, HWP, PPT 등)은 `assets/files/learning/` 에 넣고 글에서 링크합니다.
+
+```markdown
+[학습지 내려받기](/assets/files/learning/파일이름.pdf)
 ```
 
-This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
-
-## Usage
-
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
-
-## Contributing
-
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
-
-## License
-
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+파일 이름은 영문, 숫자, `-` 로 짓는 것이 안전합니다. 한 파일이 100MB를 넘으면 올릴 수 없습니다.
