@@ -132,7 +132,7 @@ comments:
     repo: diorocinante/diorocinante.github.io # <gh-username>/<repo>
     repo_id: R_kgDOWZJlhA
     category: Announcements
-    category_id: # Discussions 활성화 후 채움
+    category_id: DIC_kwDOWZJlhM4DN02p
     mapping: # optional, default to 'pathname'
     strict: # optional, default to '0'
     input_position: # optional, default to 'bottom'
