@@ -2,7 +2,6 @@
 # the default layout is 'page'
 icon: fas fa-info-circle
 order: 4
-title: 소개
 ---
 
 안녕하세요, **diorocinante**의 블로그입니다.
