@@ -1,0 +1,417 @@
+/* 수학 공부 노트(Book of Proof 등) 전용 스타일.
+   글 머리말에 math_note: true 가 있을 때만 불러온다.
+   바탕·글자·선 색은 블로그 테마(Chirpy)의 변수를 그대로 쓴다. */
+
+:root {
+  --mn-red: #c0392b;
+  --mn-orange: #b85c00;
+  --mn-blue: #1f5fae;
+  --mn-hl: #ffeca6;
+  --mn-shade: #d5e6f7;
+  --mn-soft: var(--sidebar-bg);
+  --mn-line: var(--btn-border-color);
+}
+
+[data-bs-theme='dark'] {
+  --mn-red: #f0958a;
+  --mn-orange: #f0a860;
+  --mn-blue: #8ab4f8;
+  --mn-hl: #57501f;
+  --mn-shade: #2b4057;
+  --mn-soft: #222225;
+  --mn-line: #35363a;
+}
+
+article .content {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+article .content em {
+  padding: 0 0.1em;
+  font-style: normal;
+  background: linear-gradient(transparent 55%, var(--mn-hl) 55%, var(--mn-hl) 95%, transparent 95%);
+}
+
+/* 화면보다 긴 수식은 그 수식만 옆으로 밀어 본다. */
+article .content mjx-container[display='true'] {
+  max-width: 100%;
+  padding: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── 첫머리와 출처 ──────────────────────── */
+.content .mn-lead,
+.content .mn-source {
+  font-size: 0.9rem;
+  color: var(--text-muted-color);
+}
+
+.content .mn-source {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--mn-line);
+}
+
+/* ── 상자 ───────────────────────────────── */
+.mn-box {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+}
+
+.mn-box > :last-child,
+.mn-box .table-wrapper:last-child,
+.mn-box .table-wrapper > table {
+  margin-bottom: 0;
+}
+
+.mn-box .mn-cap {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.mn-plain {
+  border: 1px solid var(--mn-line);
+}
+
+.mn-prop {
+  background: var(--prompt-warning-bg);
+}
+
+.mn-alg {
+  background: var(--prompt-info-bg);
+  font-size: 0.96rem;
+}
+
+.mn-alg small {
+  margin: 0 0.35rem 0 0.1rem;
+  color: var(--text-muted-color);
+}
+
+.content .mn-sent {
+  margin: 1.25rem 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ── 증명의 뼈대와 단계 ─────────────────── */
+.mn-sk > p {
+  display: flow-root;
+  margin-bottom: 0.5rem;
+}
+
+.content .mn-in {
+  padding-left: 1.5rem;
+}
+
+.mn-steps {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--mn-line);
+}
+
+.mn-steps > p {
+  margin-bottom: 0.75rem;
+}
+
+.mn-steps > p:last-child {
+  margin-bottom: 0;
+}
+
+.mn-ref {
+  float: right;
+  margin-left: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.75rem;
+  color: var(--text-muted-color);
+}
+
+.mn-sn {
+  margin-right: 0.15rem;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--mn-blue);
+}
+
+.mn-why {
+  margin-left: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--mn-red);
+}
+
+.mn-hole {
+  font-weight: 700;
+  color: var(--mn-orange);
+}
+
+.mn-hyp {
+  font-weight: 700;
+  color: var(--mn-blue);
+  white-space: nowrap;
+}
+
+.mn-goal {
+  font-weight: 700;
+  color: var(--mn-red);
+  white-space: nowrap;
+}
+
+.mn-qed {
+  color: var(--mn-blue);
+}
+
+/* ── 표 ─────────────────────────────────── */
+.content .table-wrapper {
+  overflow-y: hidden;
+}
+
+.content .table-wrapper > table td:first-child mjx-container {
+  white-space: nowrap;
+}
+
+.content .table-wrapper > table {
+  min-width: 100%;
+  font-size: 0.96rem;
+}
+
+.content .table-wrapper > table thead {
+  border-bottom: 2px solid var(--mn-line);
+}
+
+.content .table-wrapper > table tbody tr:nth-child(n) {
+  border-bottom: 1px solid var(--mn-line);
+  background: transparent;
+}
+
+.content .table-wrapper > table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.content .table-wrapper > table th,
+.content .table-wrapper > table tbody tr td {
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.content .table-wrapper > table td:first-child {
+  min-width: 3rem;
+}
+
+.content .table-wrapper > table td small {
+  color: var(--text-muted-color);
+}
+
+.mn-ledger .table-wrapper > table tbody tr:nth-child(n) {
+  border: 0;
+}
+
+.mn-ledger .table-wrapper > table tbody tr td {
+  padding: 0.15rem 0.5rem 0.15rem 0;
+}
+
+.mn-ledger .table-wrapper > table td:first-child {
+  width: 5rem;
+  min-width: 4.5rem;
+}
+
+/* ── 그림 ───────────────────────────────── */
+.mn-fig {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.mn-fig svg {
+  display: block;
+  width: 100%;
+  min-width: 36rem;
+  max-width: 44rem;
+  margin: 0 auto;
+  font-size: 14px;
+  fill: var(--text-color);
+}
+
+.mn-fig svg.mn-small {
+  min-width: 0;
+  max-width: 17rem;
+}
+
+.mn-fig svg text {
+  text-anchor: middle;
+}
+
+.mn-fig svg .ttl,
+.mn-fig svg .lft {
+  text-anchor: start;
+}
+
+.mn-fig svg .ttl {
+  font-weight: 700;
+}
+
+.mn-fig svg .ttl.mid {
+  text-anchor: middle;
+}
+
+.mn-fig svg .it {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+.mn-fig svg .sub {
+  font-size: 0.8em;
+}
+
+.mn-fig svg .tiny {
+  font-size: 11px;
+}
+
+.mn-fig svg .mut,
+.mn-fig svg .tiny {
+  fill: var(--text-muted-color);
+}
+
+.mn-fig svg .red {
+  font-weight: 700;
+  fill: var(--mn-red);
+}
+
+.mn-fig svg .line {
+  fill: none;
+  stroke: var(--text-muted-color);
+  stroke-width: 1;
+}
+
+.mn-fig svg .dash {
+  fill: none;
+  stroke: var(--text-muted-color);
+  stroke-dasharray: 2 4;
+  stroke-width: 1;
+}
+
+.mn-fig svg .band {
+  fill: var(--mn-shade);
+}
+
+.mn-fig svg .on {
+  fill: var(--mn-blue);
+}
+
+.mn-fig svg .off {
+  fill: var(--main-bg);
+  stroke: var(--text-color);
+}
+
+.mn-fig svg .rem {
+  fill: var(--mn-red);
+}
+
+.mn-fig svg .pt {
+  fill: var(--text-muted-color);
+}
+
+.content .mn-figcap {
+  max-width: 34rem;
+  margin: 0.75rem auto 0;
+  font-size: 0.9rem;
+  color: var(--text-muted-color);
+}
+
+.mn-layers {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.content .mn-layers p {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 0 1rem;
+  align-items: center;
+  margin: 0;
+}
+
+.mn-layers b {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--mn-line);
+  border-radius: 8px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.mn-layers b.now {
+  border-color: transparent;
+  background: var(--prompt-warning-bg);
+  font-weight: 700;
+}
+
+.mn-layers b.base {
+  border-color: transparent;
+  background: var(--prompt-info-bg);
+}
+
+.mn-layers span {
+  font-size: 0.9rem;
+  color: var(--text-muted-color);
+}
+
+.content .mn-layers .up {
+  display: block;
+  width: 15rem;
+  line-height: 1.5rem;
+  text-align: center;
+  color: var(--text-muted-color);
+}
+
+.content .mn-layers .deep {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--text-muted-color);
+}
+
+.mn-layers .deep b {
+  border-style: dotted;
+}
+
+/* 원서(CC BY-NC-ND 4.0)에서 온 문제와 명제가 들어 있어서,
+   글 아래에 자동으로 붙는 CC BY 4.0 안내는 이 노트에서만 감춘다. */
+.license-wrapper {
+  visibility: hidden;
+}
+
+/* ── 좁은 화면 ──────────────────────────── */
+@media (max-width: 576px) {
+  .mn-box {
+    padding: 0.9rem 1rem;
+  }
+
+  .content .table-wrapper > table th,
+  .content .table-wrapper > table tbody tr td {
+    padding: 0.45rem 0.5rem;
+  }
+
+  .content .mn-in,
+  .mn-steps {
+    padding-left: 0.9rem;
+  }
+
+  .content .mn-layers p {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    text-align: center;
+  }
+
+  .content .mn-layers .up {
+    width: auto;
+  }
+}
+
+@media print {
+  .mn-box,
+  .mn-fig {
+    break-inside: avoid;
+  }
+}
