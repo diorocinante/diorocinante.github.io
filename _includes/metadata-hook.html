@@ -4,3 +4,6 @@
 {% if page.math_note %}
   <link rel="stylesheet" href="{{ '/assets/css/math-note.css' | relative_url }}">
 {% endif %}
+{% if page.hide_license %}
+  <style>.license-wrapper { visibility: hidden; }</style>
+{% endif %}
