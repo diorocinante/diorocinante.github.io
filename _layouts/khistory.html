@@ -1,0 +1,45 @@
+---
+layout: default
+panel_includes:
+  - toc
+---
+
+<!-- 한국사 노트 40강 전용 화면. 본문은 korean-history/ 폴더의 각 파일에 있다. -->
+
+<article class="px-1 kh-article">
+  <header>
+    <p class="kh-crumb">
+      <a href="{{ '/posts/korean-history-notes/' | relative_url }}"><i class="fas fa-angle-left"></i> 40강 전체 지도</a>
+      <span>{{ page.era }}</span>
+    </p>
+
+    <h1 data-toc-skip>{{ page.title }}</h1>
+    <p class="post-desc fw-light mb-4">{{ page.description }}</p>
+
+    <div class="post-meta text-muted">
+      <span>강의 최태성</span>
+      <span>{{ page.runtime }}</span>
+    </div>
+    <p class="kh-parts text-muted">{{ page.parts }}</p>
+  </header>
+
+  <div class="content kh">
+    {{ content }}
+
+    <p class="kh-note">
+      <span class="stamp"><span class="sg">3-2</span>17:28</span> 같은 표시는 강의 3-2 분절의 17분 28초를 뜻합니다.
+      강의를 듣고 정리한 개인 공부용 노트이며, 강의와 판서의 권리는 강의를 만든 분들에게 있습니다.
+    </p>
+  </div>
+
+  <nav class="kh-nav" aria-label="앞뒤 강의">
+    {% if page.prev_url %}
+      <a href="{{ page.prev_url | relative_url }}"><small>이전</small>{{ page.prev_title }}</a>
+    {% endif %}
+    {% if page.next_url %}
+      <a class="next" href="{{ page.next_url | relative_url }}"><small>다음</small>{{ page.next_title }}</a>
+    {% endif %}
+  </nav>
+</article>
+
+<script defer src="{{ '/assets/js/korean-history.js' | relative_url }}"></script>

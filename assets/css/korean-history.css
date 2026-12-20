@@ -1,0 +1,557 @@
+/* 한국사 노트 40강 전용 스타일.
+   바탕·글자·선 색은 블로그 테마(Chirpy)의 변수를 그대로 써서
+   밝은 화면과 어두운 화면이 함께 바뀐다. */
+
+.kh,
+.kh-article {
+  --kh-red: #c0392b;
+  --kh-blue: #1f5fae;
+  --kh-hl: #ffeca6;
+  --kh-soft: var(--sidebar-bg);
+  --kh-line: var(--btn-border-color);
+}
+
+[data-bs-theme='dark'] .kh,
+[data-bs-theme='dark'] .kh-article {
+  --kh-red: #f0958a;
+  --kh-blue: #8ab4f8;
+  --kh-hl: #57501f;
+  --kh-soft: #222225;
+  --kh-line: #35363a;
+}
+
+.kh {
+  word-break: keep-all;
+}
+
+/* ── 머리말 ─────────────────────────────── */
+.kh-article header {
+  word-break: keep-all;
+}
+
+.kh-article .kh-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  margin: 2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted-color);
+}
+
+.kh-article .kh-crumb + h1 {
+  margin-top: 0.75rem;
+}
+
+.kh-article .kh-parts {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* ── 제목 ───────────────────────────────── */
+.kh h2 {
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--kh-line);
+}
+
+.kh h2 .no {
+  color: var(--kh-red);
+  font-weight: 700;
+}
+
+.kh .when {
+  margin: -0.75rem 0 1.25rem;
+  line-height: 1.2;
+}
+
+.kh .stamp,
+.kh .toc .t {
+  font-size: 0.78rem;
+  color: var(--text-muted-color);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kh .sg {
+  margin-right: 0.3rem;
+  color: var(--kh-blue);
+}
+
+.kh .muted {
+  font-size: 0.88em;
+  color: var(--text-muted-color);
+}
+
+/* ── 글자 강조 ──────────────────────────── */
+.kh .hl {
+  padding: 0 0.1em;
+  background: linear-gradient(transparent 55%, var(--kh-hl) 55%, var(--kh-hl) 95%, transparent 95%);
+}
+
+.kh .red {
+  color: var(--kh-red);
+  font-weight: 700;
+}
+
+.kh .blue {
+  color: var(--kh-blue);
+  font-weight: 700;
+}
+
+.kh .hanja i {
+  margin-left: 0.1em;
+  font-size: 0.82em;
+  font-style: normal;
+  color: var(--text-muted-color);
+}
+
+/* ── 한 줄 요약 · 차례 ──────────────────── */
+.kh .summary {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--kh-blue);
+  border-radius: 0 10px 10px 0;
+  background: var(--kh-soft);
+}
+
+.kh .three {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kh .three li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.5rem;
+}
+
+.kh .three .n {
+  color: var(--kh-red);
+  font-weight: 700;
+  text-align: center;
+}
+
+.kh .toc {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--kh-line);
+  border-radius: 10px;
+}
+
+.kh .toc .cap {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.kh .toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.15rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kh .toc li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.kh .toc .t {
+  flex: none;
+  width: 4.75rem;
+}
+
+/* ── 상자: 테마의 안내 상자와 같은 색 ───── */
+.kh .box {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: var(--kh-soft);
+}
+
+.kh .box > :last-child,
+.kh .box .table-wrapper:last-child {
+  margin-bottom: 0;
+}
+
+.kh .box > .cap {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.kh .box > .cap::before {
+  display: inline-block;
+  width: 1.5rem;
+  font: var(--fa-font-solid);
+  color: var(--kh-icon);
+  content: var(--kh-glyph);
+}
+
+.kh .box.key {
+  --kh-glyph: '\f0eb';
+  --kh-icon: var(--prompt-tip-icon-color);
+  background: var(--prompt-tip-bg);
+}
+
+.kh .box.exam {
+  --kh-glyph: '\f14a';
+  --kh-icon: var(--prompt-info-icon-color);
+  background: var(--prompt-info-bg);
+}
+
+.kh .box.trap {
+  --kh-glyph: '\f071';
+  --kh-hl: #ffd45e;
+  --kh-icon: var(--prompt-warning-icon-color);
+  background: var(--prompt-warning-bg);
+}
+
+[data-bs-theme='dark'] .kh .box.trap {
+  --kh-hl: #86701a;
+}
+
+.kh .box.warn {
+  --kh-glyph: '\f06a';
+  --kh-icon: var(--prompt-danger-icon-color);
+  background: var(--prompt-danger-bg);
+}
+
+.kh .box.person {
+  --kh-glyph: '\f007';
+  --kh-icon: var(--text-muted-color);
+  border: 1px solid var(--kh-line);
+}
+
+/* ── 표 ─────────────────────────────────── */
+.kh .table-wrapper > table {
+  min-width: 100%;
+  font-size: 0.96rem;
+}
+
+.kh .table-wrapper > table thead {
+  border-bottom: 2px solid var(--kh-line);
+}
+
+.kh .table-wrapper > table tbody tr:nth-child(n) {
+  border-bottom: 1px solid var(--kh-line);
+  background: transparent;
+}
+
+.kh .table-wrapper > table th,
+.kh .table-wrapper > table tbody tr td {
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.kh .table-wrapper > table tbody th {
+  min-width: 4.5rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.kh .table-wrapper > table td.diff {
+  color: var(--kh-red);
+  font-weight: 700;
+}
+
+.kh .table-wrapper > table td.same {
+  color: var(--text-muted-color);
+}
+
+.kh .table-wrapper > table.map th:first-child {
+  min-width: 2.5rem;
+  width: 2.5rem;
+  text-align: center;
+}
+
+.kh .table-wrapper > table.map td:nth-child(2) {
+  width: 38%;
+  font-weight: 700;
+}
+
+/* ── 사료 ───────────────────────────────── */
+.kh blockquote.src {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--text-muted-color);
+  border-radius: 0 10px 10px 0;
+  background: var(--kh-soft);
+  color: var(--text-color);
+}
+
+.kh blockquote.src .cap {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted-color);
+}
+
+.kh blockquote.src .read,
+.kh blockquote.src .kw {
+  display: block;
+  margin: 0.6rem 0 0;
+  font-size: 0.93em;
+  color: var(--text-muted-color);
+}
+
+.kh blockquote.src .kw {
+  font-weight: 700;
+  color: var(--kh-red);
+}
+
+/* ── 연표 · 흐름 ────────────────────────── */
+.kh ol.chrono {
+  margin: 1.25rem 0 1.5rem 0.35rem;
+  padding: 0;
+  border-left: 2px solid var(--kh-line);
+  list-style: none;
+}
+
+.kh ol.chrono li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  gap: 0.75rem;
+  padding: 0.35rem 0 0.35rem 1.1rem;
+}
+
+.kh ol.chrono li::before {
+  position: absolute;
+  top: 0.95rem;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--kh-red);
+  border-radius: 50%;
+  background: var(--main-bg);
+  content: '';
+}
+
+.kh ol.chrono .y {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--kh-red);
+}
+
+.kh p.lineage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+}
+
+.kh p.lineage b {
+  padding: 0.1rem 0.7rem;
+  border: 1px solid var(--kh-line);
+  border-radius: 1rem;
+  background: var(--kh-soft);
+  font-size: 0.95em;
+}
+
+/* ── 용어집 ─────────────────────────────── */
+.kh .glossary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+}
+
+.kh .gl {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--kh-line);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.kh .gl dt {
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.kh .gl dd {
+  margin: 0;
+}
+
+/* ── 체크리스트 ─────────────────────────── */
+.kh .checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kh .checks label {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.kh .checks label:hover {
+  background: var(--kh-soft);
+}
+
+.kh .checks input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.35rem 0 0;
+  accent-color: var(--kh-red);
+}
+
+.kh .checks input:checked + span {
+  color: var(--text-muted-color);
+  text-decoration: line-through;
+}
+
+/* ── 스스로 답해보기 ────────────────────── */
+.kh .quiz {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.kh details.qz {
+  border: 1px solid var(--kh-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.kh details.qz > summary {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 1rem;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.kh details.qz > summary::-webkit-details-marker {
+  display: none;
+}
+
+.kh details.qz > summary::after {
+  font: var(--fa-font-solid);
+  font-size: 0.75rem;
+  color: var(--text-muted-color);
+  content: '\f078';
+}
+
+.kh details.qz[open] > summary::after {
+  content: '\f077';
+}
+
+.kh details.qz > summary:hover,
+.kh details.qz[open] > summary {
+  background: var(--kh-soft);
+}
+
+.kh .qn {
+  color: var(--kh-blue);
+  font-weight: 700;
+  text-align: center;
+}
+
+.kh .ans {
+  padding: 0.75rem 1rem 0.25rem 3rem;
+}
+
+/* ── 꼬리말 · 앞뒤 강의 ─────────────────── */
+.kh .kh-note {
+  margin: 3rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kh-line);
+  font-size: 0.85rem;
+  color: var(--text-muted-color);
+}
+
+.kh-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 2rem 0 3rem;
+}
+
+.kh-nav a {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--kh-line);
+  border-radius: 10px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.kh-nav a:hover {
+  border-color: var(--link-color);
+}
+
+.kh-nav a.next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.kh-nav small {
+  display: block;
+  color: var(--text-muted-color);
+}
+
+/* 강의를 듣고 정리한 노트라서, 글 아래에 자동으로 붙는
+   CC BY 4.0 안내는 이 노트의 글에서만 감춘다. */
+article:has(.kh) .license-wrapper {
+  visibility: hidden;
+}
+
+/* ── 좁은 화면 ──────────────────────────── */
+@media (max-width: 576px) {
+  .kh .box,
+  .kh .summary,
+  .kh .toc,
+  .kh blockquote.src {
+    padding: 0.9rem 1rem;
+  }
+
+  .kh .table-wrapper > table th,
+  .kh .table-wrapper > table tbody tr td {
+    padding: 0.45rem 0.5rem;
+  }
+
+  .kh ol.chrono li {
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .kh .gl {
+    grid-template-columns: 6rem 1fr;
+  }
+
+  .kh .ans {
+    padding-left: 1rem;
+  }
+}
+
+/* ── 인쇄 ───────────────────────────────── */
+@media print {
+  .kh .box,
+  .kh blockquote.src,
+  .kh details.qz,
+  .kh-nav {
+    break-inside: avoid;
+  }
+
+  .kh-nav {
+    display: none;
+  }
+}
