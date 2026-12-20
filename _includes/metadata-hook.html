@@ -10,3 +10,9 @@
     .content .table-wrapper > table tbody tr td:not(:first-child) { white-space: normal; word-break: keep-all; }
   </style>
 {% endif %}
+{% if page.wrap_table %}
+  <style>
+    .content .table-wrapper > table tbody tr td { white-space: normal; word-break: keep-all; }
+    .content .table-wrapper > table tbody tr td:nth-child(2):not(:last-child) { white-space: nowrap; }
+  </style>
+{% endif %}
