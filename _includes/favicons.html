@@ -1,0 +1,15 @@
+<!--
+  블로그 아이콘(로시난테). 파일은 assets/img/favicons/ 에 있다.
+  아이콘을 바꾸면 아래 icon_version 값도 바꿔야 방문자 브라우저가 새 아이콘을 바로 받는다.
+-->
+
+{% capture favicon_path %}{{ '/assets/img/favicons' | relative_url }}{% endcapture %}
+{% assign icon_version = '?v=20261220' %}
+
+<link rel="icon" type="image/png" href="{{ favicon_path }}/favicon-96x96.png{{ icon_version }}" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="{{ favicon_path }}/favicon.svg{{ icon_version }}">
+<link rel="shortcut icon" href="{{ favicon_path }}/favicon.ico{{ icon_version }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ favicon_path }}/apple-touch-icon.png{{ icon_version }}">
+{% if site.pwa.enabled %}
+  <link rel="manifest" href="{{ favicon_path }}/site.webmanifest">
+{% endif %}
