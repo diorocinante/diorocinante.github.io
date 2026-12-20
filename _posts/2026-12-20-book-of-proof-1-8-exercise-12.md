@@ -2,7 +2,7 @@
 title: 정당화에서 증명으로 — Book of Proof 1.8절 12번
 description: 교집합과 합집합이 같으면 집합들은 모두 같다. 이 짧은 답을 정식 증명으로 바꾸는 과정.
 date: 2026-12-20 13:12:00 +0900
-categories: [수학 공부]
+categories: [수학 공부, Book of Proof]
 tags: [Book of Proof, 증명, 집합]
 math_note: true
 ---

@@ -2,7 +2,7 @@
 title: 나눗셈 정리, 감 잡기에서 증명까지 — Book of Proof 사실 1.5
 description: 명제의 세계를 보고, 설계를 되짚고, 손으로 감을 잡아 나눗셈 정리를 증명하기까지.
 date: 2026-12-20 13:55:00 +0900
-categories: [수학 공부]
+categories: [수학 공부, Book of Proof]
 tags: [Book of Proof, 증명, 정수, 현대대수학]
 math_note: true
 ---

@@ -2,7 +2,7 @@
 title: 성질과 구조 — Book of Proof 낱말 노트
 description: 성질과 구조, property와 structure는 무엇이 다를까. 언어, 철학, 수학의 눈으로 견주고, 수를 넓히는 장면과 정의·정리에서 다시 본다.
 date: 2026-12-20 15:09:00 +0900
-categories: [수학 공부]
+categories: [수학 공부, Book of Proof]
 tags: [Book of Proof, 집합, 수학의 언어, 수리철학]
 math_note: true
 ---
