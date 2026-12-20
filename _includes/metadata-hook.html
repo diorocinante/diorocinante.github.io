@@ -5,5 +5,8 @@
   <link rel="stylesheet" href="{{ '/assets/css/math-note.css' | relative_url }}">
 {% endif %}
 {% if page.hide_license %}
-  <style>.license-wrapper { visibility: hidden; }</style>
+  <style>
+    .license-wrapper { visibility: hidden; }
+    .content .table-wrapper > table tbody tr td:not(:first-child) { white-space: normal; word-break: keep-all; }
+  </style>
 {% endif %}
