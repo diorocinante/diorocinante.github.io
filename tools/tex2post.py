@@ -48,7 +48,11 @@ def command(s, name, n, fn):
         for _ in range(n):
             while s[j].isspace():
                 j += 1
-            a, j = group(s, j) if s[j] == '{' else (s[j], j + 1)
+            if s[j] == '{':
+                a, j = group(s, j)
+            else:  # \set0, \set\es 처럼 중괄호 없는 인자
+                a = re.match(r'\\[a-zA-Z]+|.', s[j:], re.S)[0]
+                j += len(a)
             args.append(a)
         s, i = s[:m.start()] + fn(*args) + s[j:], m.start()
     return ''.join(out) + s[i:]
@@ -80,6 +84,7 @@ def math(t):
     for k, v in BOLD.items():
         t = command(t, k, 0, lambda v=v: v)
     # kramdown 은 | 를 표의 칸막이로 읽는다.
+    t = re.sub(r'\\\|(.+?)\\\|', r'\\lVert \1\\rVert ', t)
     t = re.sub(r'\|([^|]+)\|', r'\\lvert \1\\rvert ', t)
     assert '|' not in t and '{{' not in t and '{%' not in t, t
     return re.sub(r'\s+', ' ', t).strip()
@@ -93,7 +98,7 @@ def keep(t):
     return f'\x01{len(store) - 1}\x02'
 
 
-body = re.sub(r'\\\[(.*?)\\\]', lambda m: '\n\n' + keep('$$\n' + math(m[1]) + '\n$$') + '\n\n', body, flags=re.S)
+body = re.sub(r'(?<!\\)\\\[(.*?)\\\]', lambda m: '\n\n' + keep('$$\n' + math(m[1]) + '\n$$') + '\n\n', body, flags=re.S)
 figs = iter(cfg.get('figures', []))
 body = environment(body, 'tikzpicture', lambda t: keep(
     '<div class="mn-fig">\n' + (conf.parent / next(figs)).read_text(encoding='utf-8').strip() + '\n</div>'))
@@ -143,9 +148,12 @@ for name, n, fn in [
     ('til', 1, lambda a: '~'), ('enspace', 0, lambda: ' '),
     ('algt', 3, lambda k, e, t: f'\n\n**{k}** <small>{e}</small> {t}\n\n'),
     ('sent', 1, lambda t: f'\n\n{t}\n{{: .mn-sent }}\n\n'),
+    ('pp', 1, span('pp')), ('st', 1, span('st')), ('term', 2, lambda t, e: f'**{t}**({e})'),
+    ('worktitle', 1, lambda t: f'<cite>{t}</cite>'), ('dots', 0, lambda: '…'),
+    ('figcap', 1, lambda t: f'\n\n{t}\n{{: .mn-figcap }}\n\n'),
 ]:
     s = command(s, name, n, fn)
-s = s.replace('``', '“').replace("''", '”')
+s = s.replace('``', '“').replace("''", '”').replace('…{}', '…').replace('--', '–')
 # 잇달아 나오는 증명 단계는 한 덩어리로 묶는다.
 s = re.sub(r'\x05\s*\x04', '', s)
 s = s.replace('\x04', '<div class="mn-steps" markdown="1">').replace('\x05', '</div>')
@@ -169,6 +177,9 @@ def rows(t):
             if m:
                 r = command(r, 'multicolumn', 3, lambda a, b, c: c + '&' * (int(a) - 1))
             cells = [re.sub(r'\s+', ' ', c).strip() for c in re.split(r'&(?!#|nbsp;)', r)]
+            # 색칠한 칸
+            cells = [re.sub(r'^\\cellcolor\{(Sky|Peach)\w*[^}]*\}(.*)$', lambda m: span('cell mn-cell-' + m[1].lower())(m[2].strip()), c)
+                     for c in cells]
             yield hd, cells
 
 
@@ -186,6 +197,8 @@ def table(t):
 def listing(mark):
     def fn(t):
         items = [re.sub(r'\s+', ' ', x).strip() for x in t.split(r'\item')[1:]]
+        # 수식 하나뿐인 항목은 kramdown 이 한 줄 수식으로 읽으므로 앞에 이음표를 둔다.
+        items = [re.sub(r'^\x01\d+\x02$', '\u2060\\g<0>', x) for x in items]
         return '\n'.join(f'{mark} {x}' for x in items)
     return fn
 
@@ -194,6 +207,10 @@ s = environment(s, 'notetab', lambda spec, t: table(t), 1)
 s = environment(s, 'tabular', lambda spec, t: table(t), 1)
 s = re.sub(r'\\(begin|end)\{center\}', '\n\n', s)
 s = environment(s, 'itemize', listing('-'))
+s = re.sub(r'\\begin\{multicols\}\{\d\}|\\end\{multicols\}', '\n\n', s)
+# (a), (b) 로 매기는 목록
+s = re.sub(r'\\begin\{enumerate\}\[label=\(\\alph\*\)[^\]]*\](.*?)\\end\{enumerate\}',
+           lambda m: '\n\n' + listing('1.')(m[1]) + '\n{: .mn-alpha }\n\n', s, flags=re.S)
 s = environment(s, 'enumerate', listing('1.'))
 s = environment(s, 'tcolorbox', box('plain'))
 s = environment(s, 'propbox', box('prop', cfg.get('propcap', '명제')))
@@ -202,6 +219,7 @@ s = environment(s, 'bopfactu', box('prop'))
 s = environment(s, 'algbox', box('alg', '현대대수학의 말'))
 s = environment(s, 'ledger', lambda cap, t: box('plain mn-ledger', cap)(t), 1)
 s = environment(s, 'pfframe', box('plain mn-sk'))
+s = environment(s, 'keybox', box('key'))
 
 nsec, npara = 0, 0
 
@@ -240,7 +258,7 @@ while '\x01' in s:
 s = re.sub(r'(\$\$[^$\n]+\$\$)(?=[가-힣,.)”])', '\\1\u2060', s)
 
 # 바꾸지 못한 tex 명령이 남아 있으면 멈춘다.
-left = re.sub(r'\$\$.*?\$\$', '', s, flags=re.S)
+left = re.sub(r'\$\$.*?\$\$|\\\(.*?\\\)', '', s, flags=re.S)
 assert not re.search(r'\\[a-zA-Z]+|[\x00-\x08]', left), re.findall(r'.{20}\\[a-zA-Z]+.{20}', left)[:5]
 assert '{{' not in s and '{%' not in s
 

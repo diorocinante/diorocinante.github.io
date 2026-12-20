@@ -8,6 +8,7 @@
   --mn-blue: #1f5fae;
   --mn-hl: #ffeca6;
   --mn-shade: #d5e6f7;
+  --mn-peach: #fbdfc8;
   --mn-soft: var(--sidebar-bg);
   --mn-line: var(--btn-border-color);
 }
@@ -18,6 +19,7 @@
   --mn-blue: #8ab4f8;
   --mn-hl: #57501f;
   --mn-shade: #2b4057;
+  --mn-peach: #5b3c1f;
   --mn-soft: #222225;
   --mn-line: #35363a;
 }
@@ -86,6 +88,12 @@ article .content mjx-container[display='true'] {
   font-size: 0.96rem;
 }
 
+.mn-key {
+  border-left: 3px solid var(--mn-blue);
+  border-radius: 4px;
+  background: var(--mn-soft);
+}
+
 .mn-alg small {
   margin: 0 0.35rem 0 0.1rem;
   color: var(--text-muted-color);
@@ -147,6 +155,16 @@ article .content mjx-container[display='true'] {
   color: var(--mn-orange);
 }
 
+.mn-pp {
+  font-weight: 700;
+  color: var(--mn-orange);
+}
+
+.mn-st {
+  font-weight: 700;
+  color: var(--mn-blue);
+}
+
 .mn-hyp {
   font-weight: 700;
   color: var(--mn-blue);
@@ -168,7 +186,8 @@ article .content mjx-container[display='true'] {
   overflow-y: hidden;
 }
 
-.content .table-wrapper > table td:first-child mjx-container {
+.content .table-wrapper > table td:first-child mjx-container,
+.content .table-wrapper > table td:first-child mjx-break {
   white-space: nowrap;
 }
 
@@ -205,6 +224,31 @@ article .content mjx-container[display='true'] {
   color: var(--text-muted-color);
 }
 
+/* 표에서 색칠한 칸 */
+.mn-cell {
+  display: block;
+  margin: 0 -0.35rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 6px;
+}
+
+.mn-cell-sky {
+  background: var(--mn-shade);
+}
+
+.mn-cell-peach {
+  background: var(--mn-peach);
+}
+
+/* (a), (b) 로 매기는 목록 */
+.content ol.mn-alpha {
+  list-style-type: lower-alpha;
+}
+
+.content ol.mn-alpha > li::marker {
+  content: '(' counter(list-item, lower-alpha) ') ';
+}
+
 .mn-ledger .table-wrapper > table tbody tr:nth-child(n) {
   border: 0;
 }
@@ -237,6 +281,11 @@ article .content mjx-container[display='true'] {
 .mn-fig svg.mn-small {
   min-width: 0;
   max-width: 17rem;
+}
+
+.mn-fig svg.mn-mid {
+  min-width: 0;
+  max-width: 28rem;
 }
 
 .mn-fig svg text {
@@ -310,6 +359,30 @@ article .content mjx-container[display='true'] {
   fill: var(--mn-red);
 }
 
+.mn-fig svg .hit {
+  fill: var(--mn-peach);
+  stroke: var(--mn-orange);
+}
+
+.mn-fig svg .arr {
+  fill: none;
+  stroke: var(--mn-blue);
+  stroke-width: 1.5;
+}
+
+.mn-fig svg .stn {
+  fill: var(--mn-shade);
+  stroke: var(--mn-blue);
+}
+
+.mn-fig svg .org {
+  fill: var(--mn-orange);
+}
+
+.mn-fig svg .blue {
+  fill: var(--mn-blue);
+}
+
 .mn-fig svg .pt {
   fill: var(--text-muted-color);
 }
@@ -318,6 +391,36 @@ article .content mjx-container[display='true'] {
   max-width: 34rem;
   margin: 0.75rem auto 0;
   font-size: 0.9rem;
+  color: var(--text-muted-color);
+}
+
+.mn-mid + .mn-figcap {
+  text-align: center;
+}
+
+.content .mn-fig + .mn-figcap {
+  margin: -0.75rem auto 1.5rem;
+  text-align: center;
+}
+
+/* 나란히 놓는 두 그림. 좁은 화면에서는 위아래로 놓인다. */
+.mn-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  justify-content: center;
+}
+
+.mn-pair > div {
+  flex: 0 1 18rem;
+}
+
+.content .mn-pair p {
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+.mn-pair small {
   color: var(--text-muted-color);
 }
 
