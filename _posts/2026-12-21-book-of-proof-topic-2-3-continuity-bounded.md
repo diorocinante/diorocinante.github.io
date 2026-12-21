@@ -1,25 +1,25 @@
 ---
-title: 유계와 연속, 옮기고 부정하기 — Book of Proof 2장 주제 노트 3
-description: 유계와 연속의 정의를 기호 논리로 옮기고, 부정문을 한 칸씩 써 내려간다. 정의를 증명에서 쓰는 법까지.
+title: 유계와 연속, 옮기고 부정하기 (Book of Proof 2장 주제 노트 3)
+description: 유계와 연속의 정의를 기호로 옮기고 부정문을 만드는 과정을 한 단계씩 적었다.
 date: 2026-12-21 13:43:00 +0900
 categories: [수학 공부, Book of Proof]
 tags: [Book of Proof, 논리, 연속, 유계]
 math_note: true
 ---
 
-Richard Hammack의 [Book of Proof](https://richardhammack.github.io/BookOfProof/) 2장(논리)을 읽다가 생긴 물음을 정리한 노트이다. 2.7절처럼 점이 있는 번호는 원서의 절이고, 3절처럼 점이 없는 번호는 이 글의 절이다.
+Richard Hammack의 [Book of Proof](https://richardhammack.github.io/BookOfProof/) 2장(논리)을 읽다가 궁금했던 것을 정리한 노트다. 2.7절처럼 점이 있는 번호는 원서의 절, 3절처럼 점이 없는 번호는 이 글의 절을 가리킨다.
 {: .mn-lead }
 
 <div class="mn-box mn-prop" markdown="1">
 
-물음
+궁금한 점
 {: .mn-cap }
 
-유계의 정의와 연속의 정의를 기호 논리로 옮기고, 그 부정문을 쓰려면 어떻게 하는가?
+유계의 정의와 연속의 정의를 기호 논리로 옮기고, 그 부정문을 쓰려면 어떻게 해야 할까?
 
 </div>
 
-**답부터.**
+답만 먼저 모아 두면 이렇다.
 
 <div class="mn-box mn-plain mn-ledger" markdown="1">
 
@@ -33,18 +33,18 @@ Richard Hammack의 [Book of Proof](https://richardhammack.github.io/BookOfProof/
 
 </div>
 
-부정은 왼쪽부터 한 칸씩 기계적으로 할 수 있다. $$\class{mn-accent}{\forall}$$⁠과 $$\class{mn-coral}{\exists}$$⁠를 맞바꾸고, 맨 안쪽의 명제를 부정한다. **어디에서 고르는지**<span class="mn-nb">($$x\in A$$</span>⁠, $$\varepsilon>0$$⁠)**는 건드리지 않는다.**
+부정은 왼쪽부터 하나씩 기계적으로 하면 된다. $$\class{mn-accent}{\forall}$$⁠과 $$\class{mn-coral}{\exists}$$⁠를 맞바꾸고, 맨 안쪽의 명제를 부정한다. 어디에서 고르는지<span class="mn-nb">($$x\in A$$</span>⁠, $$\varepsilon>0$$⁠)는 건드리지 않는다.
 
 ## 1. 옮기는 순서 {#s1}
 
-1. **글자마다 사는 곳을 정한다.** $$x$$⁠는 $$A$$⁠의 원소인가 실수인가? $$\varepsilon$$⁠은 양수인가?
-1. **누가 먼저 정해지는지 본다.** 나중에 정해지는 것은 먼저 정해진 것에 따라 달라져도 된다. 이 순서가 양화사의 순서이다.
-1. **맨 안쪽의 말을 적는다.** 부등식이나 조건문이 들어간다.
-1. **숨은 $$\class{mn-accent}{\forall}$$⁠을 찾는다.** 양화사 없이 떠 있는 글자가 있으면 그 앞에 $$\class{mn-accent}{\forall}$$⁠이 숨어 있다(2.8절).
+1. 글자마다 어느 집합의 원소인지 정한다. $$x$$⁠는 $$A$$⁠의 원소인가 실수인가? $$\varepsilon$$⁠은 양수인가?
+1. 무엇이 먼저 정해지는지 본다. 나중에 정해지는 것은 먼저 정해진 것에 따라 달라져도 된다. 양화사도 이 순서대로 쓴다.
+1. 맨 안쪽에 들어갈 부등식이나 조건문을 적는다.
+1. 숨은 $$\class{mn-accent}{\forall}$$⁠을 찾는다. 양화사 없이 떠 있는 글자가 있으면 그 앞에 $$\class{mn-accent}{\forall}$$⁠이 숨어 있다(2.8절).
 
 ## 2. 유계 {#s2}
 
-### 말 {#s2-1}
+### 말로 쓰기 {#s2-1}
 
 함수 $$f$$⁠가 유계라는 것은 $$f$$⁠의 값이 모두 어떤 정해진 한계 안에 든다는 뜻이다.
 
@@ -53,15 +53,15 @@ Richard Hammack의 [Book of Proof](https://richardhammack.github.io/BookOfProof/
 
 흔히 “모든 $$x\in A$$⁠에 대해 $$\lvert f(x)\rvert \le M$$⁠인 실수 $$M$$⁠이 있다”라고도 쓰는데, 이렇게 쓰면 $$M$$⁠이 $$x$$⁠마다 달라도 되는 것처럼 읽힐 수 있다([주제 노트 5의 3절](/posts/book-of-proof-topic-2-5-literacy/#s3)).
 
-### 기호 {#s2-2}
+### 기호로 쓰기 {#s2-2}
 
-한계 $$M$$⁠이 *먼저* 정해지고, 그 하나의 $$M$$⁠이 모든 $$x$$⁠를 감당한다. 그러므로 $$\class{mn-coral}{\exists} M$$⁠이 앞에 온다.
+한계 $$M$$⁠을 먼저 하나 정하고, 그 $$M$$⁠이 모든 $$x$$⁠에 통해야 한다. 그래서 $$\class{mn-coral}{\exists} M$$⁠이 앞에 온다.
 
 $$
 \class{mn-coral}{\exists} M\in\mathbb{R},\ \class{mn-accent}{\forall} x\in A,\ \lvert f(x)\rvert \le M
 $$
 
-순서를 뒤집은 $$\class{mn-accent}{\forall} x\in A,\ \class{mn-coral}{\exists} M\in\mathbb{R},\ \lvert f(x)\rvert \le M$$⁠은 $$x$$⁠마다 다른 $$M$$⁠을 써도 된다는 말이다. $$M=\lvert f(x)\rvert$$⁠로 두면 되니 어떤 함수든 만족한다. 아무 내용이 없는 문장이 되어 버린다.
+순서를 뒤집은 $$\class{mn-accent}{\forall} x\in A,\ \class{mn-coral}{\exists} M\in\mathbb{R},\ \lvert f(x)\rvert \le M$$⁠은 $$x$$⁠마다 다른 $$M$$⁠을 써도 된다는 말이다. $$M=\lvert f(x)\rvert$$⁠로 두면 되니 어떤 함수든 만족하고, 그러면 아무 의미가 없는 문장이 된다.
 
 ### 부정 {#s2-3}
 
@@ -74,17 +74,17 @@ $$
 **유계가 아니다:** 어떤 한계 $$M$$⁠을 가져와도 그것을 넘는 $$x$$⁠가 있다.
 {: .mn-say }
 
-### 부정문을 써 보기 {#s2-4}
+### 부정문으로 증명하기 {#s2-4}
 
-$$f:\mathbb{R}\to\mathbb{R}$$⁠, $$f(x)=x^2$$⁠은 유계가 아니다. 부정문이 할 일을 알려 준다. $$M$$⁠을 받고, $$x$$⁠를 내놓으면 된다.
+$$f:\mathbb{R}\to\mathbb{R}$$⁠, $$f(x)=x^2$$⁠은 유계가 아니다. 부정문을 보면 무엇을 해야 하는지 알 수 있다. 어떤 $$M$$⁠이 주어지든 그에 맞는 $$x$$⁠를 찾아 주면 된다.
 
 **증명.** $$M\in\mathbb{R}$$⁠을 임의로 잡자. $$x=\lvert M\rvert +1$$⁠이라 하자. $$x\ge1$$⁠이므로 $$x^2\ge x$$⁠이다. 따라서 $$\lvert f(x)\rvert =x^2\ge\lvert M\rvert +1>M$$⁠이다. <span class="mn-qed">■</span>
 
 ## 3. 연속 {#s3}
 
-### 말 {#s3-1}
+### 말로 쓰기 {#s3-1}
 
-2.9절 연습문제 5번이 바로 이 정의이다. 글자만 맞추어 다시 쓰면 이렇다.
+2.9절 연습문제 5번이 바로 이 정의다. 글자만 맞추어 다시 쓰면 이렇다.
 
 모든 양수 $$\varepsilon$$⁠에 대해, $$\lvert x-c\rvert <\delta$$⁠이면 $$\lvert f(x)-f(c)\rvert <\varepsilon$$⁠이 되는 양수 $$\delta$$⁠가 있다.
 {: .mn-say }
@@ -109,7 +109,7 @@ $$\delta$$⁠는 $$\varepsilon$$ 뒤에 있으니 $$\varepsilon$$⁠에 따라 �
 
 ## 4. 연속의 부정 {#s4}
 
-이번에는 양화사 셋을 지나 조건문까지 부정해야 한다. 마지막 단계에서 식 (2.10), 곧 $${}\mathord{\sim\mkern3mu}(P\Rightarrow Q)=P\land{}\mathord{\sim\mkern3mu} Q$$⁠를 쓴다.
+이번에는 양화사 셋을 지나 조건문까지 부정해야 한다. 마지막 단계에서 식 (2.10), 즉 $${}\mathord{\sim\mkern3mu}(P\Rightarrow Q)=P\land{}\mathord{\sim\mkern3mu} Q$$⁠를 쓴다.
 
 $$
 \begin{aligned}&{}\mathord{\sim\mkern3mu}\bigl(\class{mn-accent}{\forall}\varepsilon>0,\ \class{mn-coral}{\exists}\delta>0,\ \class{mn-accent}{\forall} x\in A,\ (\lvert x-c\rvert <\delta\Rightarrow\lvert f(x)-f(c)\rvert <\varepsilon)\bigr)\\ =\ &\class{mn-coral}{\exists}\varepsilon>0,\ {}\mathord{\sim\mkern3mu}\bigl(\class{mn-coral}{\exists}\delta>0,\ \class{mn-accent}{\forall} x\in A,\ (\lvert x-c\rvert <\delta\Rightarrow\lvert f(x)-f(c)\rvert <\varepsilon)\bigr)\\ =\ &\class{mn-coral}{\exists}\varepsilon>0,\ \class{mn-accent}{\forall}\delta>0,\ {}\mathord{\sim\mkern3mu}\bigl(\class{mn-accent}{\forall} x\in A,\ (\lvert x-c\rvert <\delta\Rightarrow\lvert f(x)-f(c)\rvert <\varepsilon)\bigr)\\ =\ &\class{mn-coral}{\exists}\varepsilon>0,\ \class{mn-accent}{\forall}\delta>0,\ \class{mn-coral}{\exists} x\in A,\ {}\mathord{\sim\mkern3mu}\bigl(\lvert x-c\rvert <\delta\Rightarrow\lvert f(x)-f(c)\rvert <\varepsilon\bigr)\\ =\ &\class{mn-coral}{\exists}\varepsilon>0,\ \class{mn-accent}{\forall}\delta>0,\ \class{mn-coral}{\exists} x\in A,\ \bigl(\lvert x-c\rvert <\delta\ \land\ \lvert f(x)-f(c)\rvert \ge\varepsilon\bigr)\end{aligned}
@@ -149,17 +149,17 @@ $$
 </div>
 </div>
 
-### 자주 틀리는 세 곳 {#s4-1}
+### 자주 틀리는 부분 {#s4-1}
 
-| 틀린 부정 | 까닭 |
+| 틀린 부정 | 이유 |
 | --- | --- |
-| $$\class{mn-accent}{\forall}\varepsilon>0$$⁠을 $$\class{mn-coral}{\exists}\varepsilon\le0$$⁠으로 | $$\class{mn-accent}{\forall}\varepsilon>0,\ P(\varepsilon)$$⁠은 $$\class{mn-accent}{\forall}\varepsilon\in\mathbb{R},\ (\varepsilon>0\Rightarrow P(\varepsilon))$$⁠이다. 부정하면 $$\class{mn-coral}{\exists}\varepsilon\in\mathbb{R},\ (\varepsilon>0\land{}\mathord{\sim\mkern3mu} P(\varepsilon))$$⁠이다. $$\varepsilon>0$$⁠은 살아남는다. |
-| $$\lvert x-c\rvert <\delta\ \Rightarrow\ \lvert f(x)-f(c)\rvert \ge\varepsilon$$ | 화살표의 부정은 화살표가 아니다. “가깝고, *그런데도* 멀다”이므로 $$\land$$⁠이다. |
-| $$\lvert f(x)-f(c)\rvert <\varepsilon$$⁠을 $$\lvert f(x)-f(c)\rvert >\varepsilon$$⁠으로 | 같은 경우가 빠졌다. $$<$$⁠의 부정은 $$\ge$$⁠이다. |
+| $$\class{mn-accent}{\forall}\varepsilon>0$$⁠을 $$\class{mn-coral}{\exists}\varepsilon\le0$$⁠으로 | $$\class{mn-accent}{\forall}\varepsilon>0,\ P(\varepsilon)$$⁠은 $$\class{mn-accent}{\forall}\varepsilon\in\mathbb{R},\ (\varepsilon>0\Rightarrow P(\varepsilon))$$⁠이다. 부정하면 $$\class{mn-coral}{\exists}\varepsilon\in\mathbb{R},\ (\varepsilon>0\land{}\mathord{\sim\mkern3mu} P(\varepsilon))$$⁠이다. $$\varepsilon>0$$⁠은 그대로 남는다. |
+| $$\lvert x-c\rvert <\delta\ \Rightarrow\ \lvert f(x)-f(c)\rvert \ge\varepsilon$$ | 가까운데도 멀다는 말이므로 화살표가 아니라 $$\land$$⁠를 써야 한다. |
+| $$\lvert f(x)-f(c)\rvert <\varepsilon$$⁠을 $$\lvert f(x)-f(c)\rvert >\varepsilon$$⁠으로 | 두 값이 같은 경우가 빠졌다. $$<$$⁠의 부정은 $$\ge$$⁠이다. |
 
 ## 5. 정의를 쓰는 법: 누가 고르는가 {#s5}
 
-기호로 옮기면 증명에서 할 일이 순서대로 보인다. $$\class{mn-accent}{\forall}$$⁠이 붙은 것은 *상대가* 고르고, $$\class{mn-coral}{\exists}$$⁠가 붙은 것은 *내가* 고른다고 생각하면 된다. 부정하면 두 사람의 자리가 바뀐다.
+기호로 옮겨 놓으면 증명에서 할 일이 순서대로 보인다. $$\class{mn-accent}{\forall}$$⁠이 붙은 것은 *상대가* 고르고, $$\class{mn-coral}{\exists}$$⁠가 붙은 것은 *내가* 고른다고 생각하면 된다. 부정하면 둘의 역할이 바뀐다.
 
 <span class="mn-st">명제</span> $$f(x)=3x+1$$⁠은 모든 $$c\in\mathbb{R}$$⁠에서 연속이다.
 
@@ -181,9 +181,9 @@ $$x=-\frac\delta2$$⁠라 하자. <span class="mn-ref">$$\class{mn-coral}{\exist
 
 그러면 $$\lvert x-0\rvert =\frac\delta2<\delta$$⁠이고 $$\lvert f(x)-f(0)\rvert =\lvert 0-1\rvert =1\ge\frac12$$⁠이다. <span class="mn-ref">확인</span> <span class="mn-qed">■</span>
 
-## 6. 순서 하나로 달라지는 뜻 {#s6}
+## 6. 순서를 바꾸면 균등연속 {#s6}
 
-$$A$$⁠의 *모든* 점에서 연속이라고 하려면 앞에 $$\class{mn-accent}{\forall} c\in A$$⁠를 붙인다. 이 $$\class{mn-accent}{\forall} c$$⁠를 $$\class{mn-coral}{\exists}\delta$$ 뒤로 옮기면 다른 성질이 된다. $$c$$⁠마다 다른 $$\delta$$⁠를 쓰지 못하고 하나로 모두 감당해야 하기 때문이다. 이것을 **균등연속**(uniformly continuous)이라 한다.
+$$A$$⁠의 *모든* 점에서 연속이라고 하려면 앞에 $$\class{mn-accent}{\forall} c\in A$$⁠를 붙인다. 이 $$\class{mn-accent}{\forall} c$$⁠를 $$\class{mn-coral}{\exists}\delta$$ 뒤로 옮기면 다른 성질이 된다. $$c$$⁠마다 다른 $$\delta$$⁠를 쓰지 못하고 하나만으로 모든 점에서 통해야 하기 때문이다. 이것을 **균등연속**(uniformly continuous)이라 한다.
 
 <div class="mn-box mn-plain mn-ledger" markdown="1">
 
@@ -198,7 +198,7 @@ $$f(x)=x^2$$⁠은 $$\mathbb{R}$$⁠의 모든 점에서 연속이지만 균등�
 
 ## 7. 스스로 해 보기 {#s7}
 
-기호로 옮기고 부정하라.
+다음을 기호로 옮기고 부정해 보자.
 
 1. 집합 $$S\subseteq\mathbb{R}$$⁠은 위로 유계이다. (실수 $$M$$⁠이 있어서, 모든 $$s\in S$$⁠에 대해 $$s\le M$$⁠이다.)
 1. 함수 $$f:\mathbb{R}\to\mathbb{R}$$⁠은 증가한다. <span class="mn-nb">($$x<y$$</span>⁠이면 $$f(x)<f(y)$$⁠이다.)
@@ -210,7 +210,7 @@ $$f(x)=x^2$$⁠은 $$\mathbb{R}$$⁠의 모든 점에서 연속이지만 균등�
 **답.** 앞이 옮긴 것, 뒤가 부정이다.
 
 1. $$\exists M\in\mathbb{R},\ \forall s\in S,\ s\le M$$⁠. &emsp; 부정: $$\forall M\in\mathbb{R},\ \exists s\in S,\ s>M$$⁠.
-1. $$\forall x,y\in\mathbb{R},\ (x<y\Rightarrow f(x)<f(y))$$⁠. &emsp; 부정: $$\exists x,y\in\mathbb{R},\ (x<y\land f(x)\ge f(y))$$⁠. “감소한다”가 아니다. 한 군데만 어긋나면 된다.
+1. $$\forall x,y\in\mathbb{R},\ (x<y\Rightarrow f(x)<f(y))$$⁠. &emsp; 부정: $$\exists x,y\in\mathbb{R},\ (x<y\land f(x)\ge f(y))$$⁠. “감소한다”로 쓰면 안 된다. 한 군데만 어긋나도 된다.
 1. $$\forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\in\mathbb{N},\ (n>N\Rightarrow\lvert a_n-L\rvert <\varepsilon)$$⁠. <br> 부정: $$\exists\varepsilon>0,\ \forall N\in\mathbb{N},\ \exists n\in\mathbb{N},\ (n>N\land\lvert a_n-L\rvert \ge\varepsilon)$$⁠.
 {: .mn-alpha }
 
