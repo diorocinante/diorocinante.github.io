@@ -5,7 +5,8 @@
 tex 쪽 명령(\\stepl, \\whr, notetab, algbox ...)은 노트의 프리앰블에서 쓰는 것이고,
 결과의 모양은 assets/css/math-note.css 가 정한다.
 설정 파일에는 글 머리말(front), 첫머리와 끝에 붙일 글(intro, outro),
-그림(figures: tikzpicture 순서대로 넣을 SVG 파일), 고칠 문구(replace)를 적는다.
+그림(figures: tikzpicture 순서대로 넣을 SVG 파일), 고칠 문구(replace),
+다른 글로 거는 링크(links: 문구와 마크다운), \\sent 문장의 모양(sent)을 적는다.
 """
 import re
 import sys
@@ -73,13 +74,25 @@ def environment(s, name, fn, args=0):
 
 
 # ── 수식 ────────────────────────────────────────────────────
-local = {m[1]: m[2] for m in re.finditer(r'\\newcommand\{\\(\w+)\}\{(\\big.*)\}\s*$', pre, re.M)}
-BOLD = {'R': r'\mathbb{R}', 'N': r'\mathbb{N}', 'Z': r'\mathbb{Z}', 'Q': r'\mathbb{Q}', 'es': r'\varnothing'}
+# 노트에서만 쓰는 인자 없는 약칭 (\\near, \\all ...). 글에 쓰는 것은 아래 "글자"에서 따로 바꾼다.
+local = {m[1]: group(pre, m.end())[0] for m in re.finditer(r'\\newcommand\{\\(\w+)\}(?=\{)', pre)
+         if m[1] not in ('rd', 'idea', 'keep')}
+BOLD = {'R': r'\mathbb{R}', 'N': r'\mathbb{N}', 'Z': r'\mathbb{Z}', 'Q': r'\mathbb{Q}', 'es': r'\varnothing',
+        'eps': r'\varepsilon', 'nt': r'{}\mathord{\sim\mkern3mu}'}  # 앞의 {} 가 없으면 \land 와 붙고, 간격이 밖에 있으면 ∼ 뒤에서 줄이 갈라진다.
+
+
+def colored(t):
+    """{\\color{Coral}...} 를 화면 밝기에 따라 색이 바뀌는 \\class 로 바꾼다."""
+    while m := re.search(r'\{\\color\{(\w+)\}', t):
+        a, j = group(t, m.start())
+        t = t[:m.start()] + r'\class{mn-' + m[1].lower() + '}{' + a[len(m[0]) - 1:] + '}' + t[j:]
+    return t
 
 
 def math(t):
     for k, v in local.items():
         t = command(t, k, 0, lambda v=v: v)
+    t = colored(t)
     t = command(t, 'set', 1, lambda a: r'\{' + a + r'\}')
     for k, v in BOLD.items():
         t = command(t, k, 0, lambda v=v: v)
@@ -98,12 +111,33 @@ def keep(t):
     return f'\x01{len(store) - 1}\x02'
 
 
+def truth(m):
+    """진리표(ttable)에서 수식 칸(C)에 $ 를 붙인다."""
+    spec, j = group(m[1], 0)
+    cols, out = [c for c in spec if c.isalpha()], []
+    for row in re.split(r'\\\\', m[1][j:]):
+        row = row.replace(r'\hline', '').strip()
+        if row:
+            head = re.match(r'(\\rowcolor\{\w+\})?\s*', row)[0]
+            cells = [c.strip() for c in row[len(head):].split('&')]
+            assert len(cells) == len(cols), row
+            cells = [f'${c}$' if k == 'C' else re.sub(r'\\text\{([^{}]*)\}', r'\1', c) for k, c in zip(cols, cells)]
+            out.append(head + ' & '.join(cells))
+    return '\\begin{ttable}' + '\\\\\n'.join(out) + '\\end{ttable}'
+
+
+body = re.sub(r'\{\\footnotesize\s*(\\begin\{ttable\}.*?\\end\{ttable\})\}', r'\1', body, flags=re.S)
+body = re.sub(r'\\begin\{ttable\}(.*?)\\end\{ttable\}', truth, body, flags=re.S)
+body = environment(body, 'align\\*', lambda t: keep('$$\n' + math(r'\begin{aligned}' + t + r'\end{aligned}') + '\n$$'))
 body = re.sub(r'(?<!\\)\\\[(.*?)\\\]', lambda m: '\n\n' + keep('$$\n' + math(m[1]) + '\n$$') + '\n\n', body, flags=re.S)
 figs = iter(cfg.get('figures', []))
 body = environment(body, 'tikzpicture', lambda t: keep(
     '<div class="mn-fig">\n' + (conf.parent / next(figs)).read_text(encoding='utf-8').strip() + '\n</div>'))
 assert next(figs, None) is None, '남은 그림이 있습니다'
 body = re.sub(r'\$([^$]+)\$', lambda m: keep('$$' + math(m[1]) + '$$'), body)
+for old, new in cfg.get('links', []):
+    assert old in body, ('링크를 걸 문구가 없습니다', old)
+    body = body.replace(old, keep(new))
 
 
 # ── 글자 ────────────────────────────────────────────────────
@@ -128,26 +162,47 @@ def bold(t):
     return f'**{t}**' if t else ''
 
 
+def partlabs(m):
+    """\\partlab{a}, \\partlab{b} ... 를 (a), (b) 목록으로 묶는다."""
+    items = re.split(r'\\partlab\{(\w)\}', m[0])[1:]
+    assert ''.join(items[::2]) == 'abcdefgh'[:len(items) // 2], items[::2]
+    return '\n\n' + '\n'.join('1. ' + re.sub(r'\s+', ' ', x).strip() for x in items[1::2]) + '\n{: .mn-alpha }\n\n'
+
+
+COLOR = {'Coral': 'goal', 'Accent': 'hyp', 'InkSoft': 'mut'}
+
 s = body
+s = re.sub(r'\{\\color\{SkyEdge\}\\rule\{\\linewidth\}\{[^{}]*\}\}', '', s)
+# 끝에 작은 글씨로 붙인 답과 덧붙이는 말
+s = re.sub(r'\{\\small\\noindent\s*(\\textbf\{답\.\})?(.*?)\\par\}',
+           lambda m: ('\n\n\x06\n\n' if m[1] else '\n\n\x07') + (m[1] or '') + m[2] + ('\n\n\x08\n\n' if m[1] else '\n\n'), s, flags=re.S)
+s = re.sub(r'(?:\\partlab\{\w\}(?:(?!\n\s*\n|\\partlab|\\end\{|\\par(?![a-z])).)*)+', partlabs, s, flags=re.S)
 s = re.sub(r'\{\\footnotesize\\color\{Coral\}\[\\ \]\}', lambda m: bracket('why')('&nbsp;'), s)
+s = re.sub(r'(?<!\\)\\ ', ' ', s)
 s = re.sub(r'\{\\color\{Accent\}(\x01\d+\x02)\}', lambda m: span('qed')('■'), s)
-s = re.sub(r'\{\\footnotesize\s*([^{}]*)\}', r'<small>\1</small>', s)
+s = re.sub(r'\{\\footnotesize(?:\\color\{\w+\})?\s*([^{}]*)\}', r'<small>\1</small>', s)
 for name, n, fn in [
     ('thispagestyle', 1, lambda a: ''), ('bopbanner', 3, lambda a, b, c: ''), ('markboth', 2, lambda a, b: ''),
     ('orig', 1, lambda a: ''), ('bopneed', 1, lambda a: ''), ('hspace\\*', 1, lambda a: '\x03'),
     ('setlength', 2, lambda a, b: ''), ('renewcommand', 2, lambda a, b: ''), ('arrayrulecolor', 1, lambda a: ''),
     ('clearpage', 0, lambda: ''), ('noindent', 0, lambda: ''), ('small', 0, lambda: ''),
-    ('hole', 1, bracket('hole')), ('added', 1, added), ('whr', 1, tag),
+    ('hole', 1, lambda t: bracket('hole')(re.sub(r'^\s+|\s+$', '&nbsp;', t))), ('added', 1, added), ('whr', 1, tag),
     ('used', 1, lambda t: ' ' + bracket('why')(t)), ('sn', 1, lambda t: span('sn')(f'({t})')),
     ('hyp', 1, lambda t: span('hyp')('가정 ' + t)), ('goal', 1, lambda t: span('goal')('목표 ' + t)),
-    ('doubt', 1, lambda t: span('goal')(t)), ('textcolor', 2, lambda c, t: span('goal')(t)),
+    ('doubt', 1, lambda t: span('goal')(t)), ('textcolor', 2, lambda c, t: span(COLOR[c])(t)),
+    ('rul', 1, lambda t: f' <span class="mn-ref mn-rule">&#91;{t}&#93;</span>'), ('qedh', 0, lambda: ' ' + span('qed')('■')),
+    ('rd', 0, lambda: ' <span class="mn-ref mn-read">읽기</span>'), ('idea', 0, lambda: ' <span class="mn-ref mn-red">**발상**</span>'),
+    ('propn', 2, lambda n, t: f'\n\n{span("st")("명제 " + n)} {t}\n\n'), ('bopprop', 1, lambda t: f'\n\n{span("st")("명제")} {t}\n\n'),
+    ('wbad', 1, lambda t: f'\n\n\x03{span("no")("✕")} {t}\n\n'), ('wgood', 1, lambda t: f'\n\n\x03{span("ok")("✓")} {t}\n\n'),
+    ('wgap', 0, lambda: ''), ('vspace', 1, lambda a: ''), ('addvspace', 1, lambda a: ''), ('nobreak', 0, lambda: ''),
+    ('raggedright', 0, lambda: ''), ('quad', 0, lambda: '&emsp;'),
     ('stepl', 2, lambda n, t: f'\n\n\x04\n\n{span("sn")(f"({n})")} {t}\n\n\x05\n\n'),
     ('textbf', 1, bold), ('emph', 1, lambda t: '**증명.**' if t == '증명.' else f'*{t}*'),
     ('pfl', 0, lambda: '\n\n'), ('pf', 0, lambda: '\n\n**증명.** '), ('qedb', 0, lambda: ' ' + span('qed')('■')),
     ('newline', 0, lambda: '<br>'), ('medskip', 0, lambda: '\n\n'), ('par', 0, lambda: '\n\n'),
     ('til', 1, lambda a: '~'), ('enspace', 0, lambda: ' '),
     ('algt', 3, lambda k, e, t: f'\n\n**{k}** <small>{e}</small> {t}\n\n'),
-    ('sent', 1, lambda t: f'\n\n{t}\n{{: .mn-sent }}\n\n'),
+    ('sent', 1, lambda t: f'\n\n{t}\n{{: .{cfg.get("sent", "mn-sent")} }}\n\n'),
     ('pp', 1, span('pp')), ('st', 1, span('st')), ('term', 2, lambda t, e: f'**{t}**({e})'),
     ('worktitle', 1, lambda t: f'<cite>{t}</cite>'), ('dots', 0, lambda: '…'),
     ('figcap', 1, lambda t: f'\n\n{t}\n{{: .mn-figcap }}\n\n'),
@@ -169,17 +224,20 @@ def box(cls, cap=None):
 
 def rows(t):
     t = t.replace(r'\hline', '')
-    for r in re.split(r'\\\\', t):
+    for i, r in enumerate(re.split(r'\\\\', t)):
         if r.strip():
-            hd = r'\rowcolor' in r
+            # 색을 준 첫 줄은 표의 머리이고, 그 밖의 줄은 눈에 띄게 칠한 줄이다.
+            hd, mark = r'\rowcolor' in r and i == 0, r'\rowcolor' in r and i > 0
             r = re.sub(r'\\rowcolor\{\w+\}', '', r)
             m = re.search(r'\\multicolumn\{(\d)\}', r)
             if m:
                 r = command(r, 'multicolumn', 3, lambda a, b, c: c + '&' * (int(a) - 1))
-            cells = [re.sub(r'\s+', ' ', c).strip() for c in re.split(r'&(?!#|nbsp;)', r)]
+            cells = [re.sub(r'\s+', ' ', c).strip() for c in re.split(r'&(?!#|nbsp;|emsp;)', r)]
             # 색칠한 칸
             cells = [re.sub(r'^\\cellcolor\{(Sky|Peach)\w*[^}]*\}(.*)$', lambda m: span('cell mn-cell-' + m[1].lower())(m[2].strip()), c)
                      for c in cells]
+            if mark:  # 색칠한 줄
+                cells[0] = span('mark')(cells[0])
             yield hd, cells
 
 
@@ -205,6 +263,7 @@ def listing(mark):
 
 s = environment(s, 'notetab', lambda spec, t: table(t), 1)
 s = environment(s, 'tabular', lambda spec, t: table(t), 1)
+s = environment(s, 'ttable', lambda t: f'<div class="mn-tt" markdown="1">\n\n{table(t)}\n\n</div>')
 s = re.sub(r'\\(begin|end)\{center\}', '\n\n', s)
 s = environment(s, 'itemize', listing('-'))
 s = re.sub(r'\\begin\{multicols\}\{\d\}|\\end\{multicols\}', '\n\n', s)
@@ -213,6 +272,7 @@ s = re.sub(r'\\begin\{enumerate\}\[label=\(\\alph\*\)[^\]]*\](.*?)\\end\{enumera
            lambda m: '\n\n' + listing('1.')(m[1]) + '\n{: .mn-alpha }\n\n', s, flags=re.S)
 s = environment(s, 'enumerate', listing('1.'))
 s = environment(s, 'tcolorbox', box('plain'))
+s = environment(s, 'askbox', box('prop', '물음'))
 s = environment(s, 'propbox', box('prop', cfg.get('propcap', '명제')))
 s = environment(s, 'refbox', box('prop', cfg.get('refcap')))
 s = environment(s, 'bopfactu', box('prop'))
@@ -220,6 +280,7 @@ s = environment(s, 'algbox', box('alg', '현대대수학의 말'))
 s = environment(s, 'ledger', lambda cap, t: box('plain mn-ledger', cap)(t), 1)
 s = environment(s, 'pfframe', box('plain mn-sk'))
 s = environment(s, 'keybox', box('key'))
+s = s.replace('\x06', '<div class="mn-ans" markdown="1">').replace('\x08', '</div>')
 
 nsec, npara = 0, 0
 
@@ -246,6 +307,8 @@ for p in re.split(r'\n\s*\n', s):
         p = re.sub(r'\s+', ' ', p)
     if '\x03' in p:
         p = p.replace('\x03', '').strip() + '\n{: .mn-in }'
+    if '\x07' in p:
+        p = p.replace('\x07', '').strip() + '\n{: .mn-note }'
     if not p.startswith('#'):
         # "8절" 은 이 글의 절, "8.2절" 은 원서의 절
         p = re.sub(r'(?<![\d.\-])(\d{1,2})절', lambda m: f'[{m[0]}](#s{m[1]})' if int(m[1]) <= total else m[0], p)
@@ -256,6 +319,8 @@ while '\x01' in s:
 
 # 수식과 바로 뒤의 조사·문장 부호가 다른 줄로 갈라지지 않게 보이지 않는 이음표(U+2060)를 넣는다.
 s = re.sub(r'(\$\$[^$\n]+\$\$)(?=[가-힣,.)”])', '\\1\u2060', s)
+# 여는 따옴표·괄호 뒤에서는 이음표가 듣지 않아서 한 덩어리로 묶는다.
+s = re.sub(r'[“(]\$\$[^$\n]+\$\$', r'<span class="mn-nb">\g<0></span>', s)
 
 # 바꾸지 못한 tex 명령이 남아 있으면 멈춘다.
 left = re.sub(r'\$\$.*?\$\$|\\\(.*?\\\)', '', s, flags=re.S)

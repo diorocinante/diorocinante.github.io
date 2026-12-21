@@ -105,6 +105,28 @@ article .content mjx-container[display='true'] {
   text-align: center;
 }
 
+/* 가운데에 두지 않고 들여 쓰는 문장 */
+.content .mn-say {
+  margin: 1rem 0;
+  padding-left: 1.25rem;
+}
+
+/* 작은 글씨로 덧붙이는 말과 끝의 답 */
+.content .mn-note,
+.mn-ans {
+  font-size: 0.92rem;
+}
+
+.mn-ans {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--mn-line);
+}
+
+.content .mn-ans + p {
+  margin-top: 2.5rem;
+}
+
 /* ── 증명의 뼈대와 단계 ─────────────────── */
 .mn-sk > p {
   display: flow-root;
@@ -135,6 +157,59 @@ article .content mjx-container[display='true'] {
   font-size: 0.82rem;
   line-height: 1.75rem;
   color: var(--text-muted-color);
+}
+
+.mn-ref.mn-rule {
+  color: var(--mn-orange);
+}
+
+/* 표시가 줄 아래로 내려가도 다음 문단과 겹치지 않게 한다. */
+.content p:has(> .mn-ref) {
+  display: flow-root;
+}
+
+.mn-ref.mn-read {
+  color: var(--mn-blue);
+}
+
+.mn-ref.mn-red {
+  color: var(--mn-red);
+}
+
+/* 나쁜 예와 좋은 예 앞의 표시 */
+.mn-no,
+.mn-ok {
+  display: inline-block;
+  width: 1.4rem;
+  margin-left: -1.4rem;
+  font-weight: 700;
+}
+
+.mn-no,
+.mn-red {
+  color: var(--mn-red);
+}
+
+.mn-ok {
+  color: var(--mn-blue);
+}
+
+.mn-mut {
+  color: var(--text-muted-color);
+}
+
+/* 여는 따옴표와 수식이 다른 줄로 갈라지지 않게 묶은 것 */
+.mn-nb {
+  white-space: nowrap;
+}
+
+/* 수식 안의 색 */
+.mn-coral {
+  color: var(--mn-orange);
+}
+
+.mn-accent {
+  color: var(--mn-blue);
 }
 
 .mn-sn {
@@ -238,6 +313,89 @@ article .content mjx-container[display='true'] {
 
 .mn-cell-peach {
   background: var(--mn-peach);
+}
+
+/* 색칠한 줄. 첫 칸에 mn-mark 가 있는 줄이다. */
+.content .table-wrapper > table tbody tr:has(.mn-mark),
+.content .table-wrapper > table tbody tr.keep {
+  background: var(--mn-peach);
+}
+
+/* ── 진리표 ─────────────────────────────── */
+.mn-tt {
+  margin: 1.25rem 0;
+}
+
+.mn-tt .table-wrapper > table,
+.mn-trio .table-wrapper > table {
+  width: auto;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.content .mn-tt .table-wrapper > table th,
+.content .mn-tt .table-wrapper > table tbody tr td,
+.content .mn-trio .table-wrapper > table th,
+.content .mn-trio .table-wrapper > table tbody tr td {
+  min-width: 2.25rem;
+  height: 2.6rem;
+  padding: 0.3rem 0.6rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* 마지막 칸이 수식이 아니라 말이면 왼쪽에 맞춘다. */
+.content .mn-tt .table-wrapper > table:not(:has(td:last-child > mjx-container:only-child)) tr > :last-child {
+  text-align: left;
+}
+
+.content .mn-tt mjx-container,
+.content .mn-tt mjx-break,
+.content .mn-trio mjx-container,
+.content .mn-trio mjx-break {
+  white-space: nowrap;
+}
+
+/* 나란히 놓는 작은 진리표와 추론 규칙 */
+.mn-trio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.25rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.mn-trio .table-wrapper {
+  margin-bottom: 0;
+}
+
+.content .mn-trio .cap {
+  height: 2.2rem;
+  margin: 0;
+  line-height: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--mn-blue);
+}
+
+.mn-trio tr.gone td {
+  opacity: 0.35;
+}
+
+.mn-infer {
+  width: fit-content;
+  margin: 1rem auto 0;
+}
+
+.content .mn-infer p {
+  margin: 0;
+  padding: 0.1rem 0.75rem;
+}
+
+.content .mn-infer .con {
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--text-muted-color);
 }
 
 /* (a), (b) 로 매기는 목록 */
@@ -387,6 +545,65 @@ article .content mjx-container[display='true'] {
   fill: var(--text-muted-color);
 }
 
+.mn-fig svg .edge {
+  stroke: var(--mn-blue);
+}
+
+.mn-fig svg .ink {
+  fill: var(--text-color);
+}
+
+.mn-fig svg .big {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.mn-fig svg .deep {
+  fill: var(--mn-blue);
+  opacity: 0.22;
+}
+
+.mn-fig svg .peach {
+  fill: var(--mn-peach);
+}
+
+.mn-fig svg .butter {
+  fill: var(--mn-hl);
+}
+
+.mn-fig svg .axis,
+.mn-fig svg .curve,
+.mn-fig svg .hot {
+  fill: none;
+  stroke: var(--text-color);
+}
+
+.mn-fig svg .curve {
+  stroke-width: 2;
+}
+
+.mn-fig svg .hot {
+  stroke: var(--mn-orange);
+  stroke-width: 4;
+}
+
+.mn-fig svg .hot.thin {
+  stroke-width: 1.5;
+}
+
+.mn-fig svg .dashed {
+  stroke-dasharray: 5 4;
+  stroke-width: 1;
+}
+
+.mn-fig svg .strong {
+  stroke: var(--text-color);
+}
+
+.mn-fig svg .end {
+  text-anchor: end;
+}
+
 .content .mn-figcap {
   max-width: 34rem;
   margin: 0.75rem auto 0;
@@ -418,6 +635,61 @@ article .content mjx-container[display='true'] {
 .content .mn-pair p {
   margin: 0.5rem 0 0;
   text-align: center;
+}
+
+.mn-pair > .wide {
+  flex-basis: 21rem;
+}
+
+.mn-pair > .side {
+  align-self: center;
+  flex-basis: 15rem;
+}
+
+.content .mn-pair > .side p {
+  margin: 0 0 0.5rem;
+  text-align: left;
+}
+
+/* 구조 → 성질 → 방법 처럼 화살표로 잇는 세 상자 */
+.mn-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 0 0.75rem;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.content .mn-flow p {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-muted-color);
+}
+
+.content .mn-flow .lay {
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 0.5rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+.mn-flow .sky {
+  background: var(--mn-shade);
+}
+
+.mn-flow .peach {
+  background: var(--mn-peach);
+}
+
+.mn-flow .butter {
+  background: var(--mn-hl);
+}
+
+.content .mn-flow .to {
+  padding-top: 1.1rem;
+  font-size: 1.1rem;
 }
 
 .mn-pair small {
@@ -509,6 +781,38 @@ article .content mjx-container[display='true'] {
 
   .content .mn-layers .up {
     width: auto;
+  }
+
+  .content p:has(> .mn-no),
+  .content p:has(> .mn-ok) {
+    padding-left: 1.4rem;
+  }
+
+  /* 첫 칸의 긴 수식은 둘째 칸이 너무 좁아지지 않게 줄을 바꾼다. */
+  .content .table-wrapper > table td:first-child mjx-container:has(mjx-mtext),
+  .content .table-wrapper > table td:first-child mjx-container:has(mjx-mtext) mjx-break {
+    white-space: normal;
+  }
+
+  /* 칸이 많은 진리표는 머리글의 줄을 바꾸고 간격을 줄여 한 화면에 넣는다. */
+  .content .mn-tt table:has(th:nth-child(7)) th,
+  .content .mn-tt table:has(th:nth-child(7)) tbody tr td {
+    min-width: 0;
+    padding: 0.3rem 0.25rem;
+  }
+
+  .content .mn-tt table:has(th:nth-child(7)) mjx-container,
+  .content .mn-tt table:has(th:nth-child(7)) mjx-break {
+    white-space: normal;
+  }
+
+  .mn-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .content .mn-flow .to {
+    padding: 0.2rem 0 0.4rem;
+    transform: rotate(90deg);
   }
 }
 
