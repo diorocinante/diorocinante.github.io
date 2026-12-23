@@ -18,7 +18,7 @@ diorocinante의 개인 블로그입니다. 주소: <https://diorocinante.github.
 | 카테고리 | 양식 | `categories` 값 |
 |---|---|---|
 | 일상과 생각 | `_templates/daily.md` | `[일상과 생각]` |
-| 일상의 비평 | `_templates/daily.md` | `[일상의 비평]` |
+| 서툰 비평 | `_templates/daily.md` | `[서툰 비평]` |
 | 정치와 사회 | `_templates/daily.md` | `[정치와 사회]` |
 | 영화 감상 | `_templates/movie.md` | `[감상, 영화]` |
 | 독서 감상 | `_templates/book.md` | `[감상, 책]` |

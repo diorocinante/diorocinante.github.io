@@ -3,7 +3,7 @@
 # 여기에 없는 카테고리에 글을 올리면 목록 맨 끝에 나옵니다.
 
 - name: 일상과 생각
-- name: 일상의 비평
+- name: 서툰 비평
   show_empty: true
 - name: 정치와 사회
 - name: 감상
