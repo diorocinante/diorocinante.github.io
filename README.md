@@ -18,10 +18,14 @@ diorocinante의 개인 블로그입니다. 주소: <https://diorocinante.github.
 | 카테고리 | 양식 | `categories` 값 |
 |---|---|---|
 | 일상과 생각 | `_templates/daily.md` | `[일상과 생각]` |
+| 일상의 비평 | `_templates/daily.md` | `[일상의 비평]` |
+| 정치와 사회 | `_templates/daily.md` | `[정치와 사회]` |
 | 영화 감상 | `_templates/movie.md` | `[감상, 영화]` |
 | 독서 감상 | `_templates/book.md` | `[감상, 책]` |
-| 학습자료 | `_templates/learning.md` | `[학습자료]` |
 | 수학 공부 | `_templates/math.md` | `[수학 공부]` |
+| 학습자료(중고등기준) | `_templates/learning.md` | `[학습자료(중고등기준)]` |
+
+카테고리 페이지에 보이는 순서는 `_data/category_order.yml` 에서 정합니다.
 
 ## 수식
 
